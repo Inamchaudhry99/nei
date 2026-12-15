@@ -5,7 +5,7 @@ on:
       job:
         type: choice
         default: auto
-        options: [auto, list, listfull, new, scan, full]
+        options: [auto, list, listfull, new, scan, full, index]
 concurrency:
   group: run
   cancel-in-progress: false
