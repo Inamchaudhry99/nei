@@ -4,8 +4,8 @@ on:
     inputs:
       job:
         type: choice
-        default: auto
-        options: [auto, list, listfull, new, scan, full, index]
+        default: checking
+        options: [checking, Daily-updates, daily-registers, weekly-registers, Fresh-C-Records, index, full]
 concurrency:
   group: run
   cancel-in-progress: false
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: node run.mjs
         env:
-          JOB: ${{ inputs.job || 'auto' }}
+          JOB: ${{ inputs.job || 'checking' }}
           JOB_CONFIG: ${{ secrets.JOB_CONFIG }}
           TOKEN_1: ${{ secrets.TOKEN_1 }}
           TOKEN_2: ${{ secrets.TOKEN_2 }}
