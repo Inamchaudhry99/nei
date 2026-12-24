@@ -5,7 +5,7 @@ on:
       job:
         type: choice
         default: checking
-        options: [checking, Daily-updates, daily-registers, weekly-registers, Fresh-C-Records, index, full]
+        options: [checking, Daily-updates, daily-registers, weekly-registers, Fresh-C-Records, index, index2, full]
 concurrency:
   group: run
   cancel-in-progress: false
@@ -18,9 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: run.mjs
+          sparse-checkout: |
+            run.mjs
+            run2.mjs
           sparse-checkout-cone-mode: false
-      - run: node run.mjs
+      - if: ${{ inputs.job != 'index2' }}
+        run: node run.mjs
         env:
           JOB: ${{ inputs.job || 'checking' }}
           JOB_CONFIG: ${{ secrets.JOB_CONFIG }}
@@ -35,6 +38,17 @@ jobs:
           KEY_1: ${{ secrets.KEY_1 }}
           KEY_2: ${{ secrets.KEY_2 }}
           KEY_3: ${{ secrets.KEY_3 }}
+          STORE_URL: ${{ secrets.STORE_URL }}
+          STORE_BUCKET: ${{ secrets.STORE_BUCKET }}
+          STORE_KEY_ID: ${{ secrets.STORE_KEY_ID }}
+          STORE_SECRET: ${{ secrets.STORE_SECRET }}
+          OPS_URL: ${{ secrets.OPS_URL }}
+          OPS_KEY: ${{ secrets.OPS_KEY }}
+      - if: ${{ !cancelled() }}
+        run: node run2.mjs
+        env:
+          JOB: ${{ inputs.job || 'checking' }}
+          JOB_CONFIG: ${{ secrets.JOB_CONFIG }}
           STORE_URL: ${{ secrets.STORE_URL }}
           STORE_BUCKET: ${{ secrets.STORE_BUCKET }}
           STORE_KEY_ID: ${{ secrets.STORE_KEY_ID }}
